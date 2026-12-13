@@ -1,6 +1,65 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":automergeMinor",
+    ":automergeDigest",
+    ":semanticCommits",
+    "docker:pinDigests",
+    "group:kubernetes"
+  ],
+  "automergeStrategy": "squash",
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions pinned with a renovate comment",
+      "managerFilePatterns": [
+        "/^Makefile$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\n[A-Z_]+ \\??= ?(?<currentValue>\\S+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "What ships in the image is a fix, so release-please cuts a release for it",
+      "matchManagers": [
+        "gomod",
+        "dockerfile"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Bump the Go toolchain in go.mod and the builder image in one pull request",
+      "matchDepNames": [
+        "go",
+        "golang"
+      ],
+      "rangeStrategy": "bump",
+      "groupName": "go toolchain"
+    },
+    {
+      "description": "Code generation and test tools run through go tool and never ship",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "sigs.k8s.io/controller-tools",
+        "sigs.k8s.io/controller-runtime/tools/setup-envtest"
+      ],
+      "enabled": true,
+      "semanticCommitType": "chore"
+    },
+    {
+      "description": "The Dockerfile frontend does not ship",
+      "matchDepNames": [
+        "docker/dockerfile"
+      ],
+      "semanticCommitType": "chore"
+    }
   ]
 }
