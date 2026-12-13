@@ -1,0 +1,28 @@
+---
+# Backstop for intermission: while a gate's ConfigMap says held, deny any
+# Deployment UPDATE that changes the pod template (a restart), except from the
+# gate's own ServiceAccount. Bind it once per gated app, with paramRef naming
+# that app's ConfigMap (intermission-<app>) and parameterNotFoundAction Allow.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: intermission
+spec:
+  failurePolicy: Ignore
+  paramKind:
+    apiVersion: v1
+    kind: ConfigMap
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: >-
+        object.spec.template == oldObject.spec.template ||
+        !has(params.data) ||
+        params.data[?'held'].orValue('') != 'true' ||
+        request.userInfo.username == 'system:serviceaccount:intermission:intermission'
+      message: playback in progress; rollout held by intermission
+      reason: Forbidden
