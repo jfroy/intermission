@@ -6,7 +6,7 @@
     ":automergeDigest",
     ":semanticCommits",
     "docker:pinDigests",
-    "group:kubernetes"
+    "group:kubernetesMonorepo"
   ],
   "automergeStrategy": "squash",
   "postUpdateOptions": [
