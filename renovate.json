@@ -6,7 +6,7 @@
     ":automergeDigest",
     ":semanticCommits",
     "docker:pinDigests",
-    "group:kubernetes"
+    "group:kubernetesMonorepo"
   ],
   "automergeStrategy": "squash",
   "postUpdateOptions": [
@@ -20,7 +20,7 @@
         "/^Makefile$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\n[A-Z_]+ \\??= ?(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\n[A-Za-z0-9_]+ \\??= ?(?<currentValue>\\S+)"
       ]
     }
   ],
