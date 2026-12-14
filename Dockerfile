@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.27
+# syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # --platform=$BUILDPLATFORM keeps the Go toolchain native; cross-compilation
 # to TARGETARCH is handled by `go build` itself, no QEMU required.
