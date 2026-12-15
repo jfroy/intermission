@@ -55,6 +55,24 @@
       "semanticCommitType": "chore"
     },
     {
+      "description": "The CRD records the controller-gen version, so regenerate it when controller-tools changes",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepNames": [
+        "sigs.k8s.io/controller-tools"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "make manifests"
+        ],
+        "fileFilters": [
+          "config/crd/**"
+        ],
+        "executionMode": "branch"
+      }
+    },
+    {
       "description": "The Dockerfile frontend does not ship",
       "matchDepNames": [
         "docker/dockerfile"
