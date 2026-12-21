@@ -1,6 +1,6 @@
 CONTROLLER_GEN ?= go tool controller-gen
 # renovate: datasource=github-releases depName=kubernetes-sigs/controller-tools extractVersion=^envtest-v(?<version>.+)$
-ENVTEST_K8S_VERSION ?= 1.37.0
+ENVTEST_K8S_VERSION ?= 1.38.0
 
 .PHONY: all generate manifests test build image
 
