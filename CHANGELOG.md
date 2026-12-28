@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/jfroy/intermission/compare/v0.1.2...v0.1.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update k8s.io/utils digest to df350c7 ([#18](https://github.com/jfroy/intermission/issues/18)) ([5554254](https://github.com/jfroy/intermission/commit/5554254cae52051deed4ef6da5af813ba3abc195))
+
 ## [0.1.2](https://github.com/jfroy/intermission/compare/v0.1.1...v0.1.2) (2026-12-21)
 
 
